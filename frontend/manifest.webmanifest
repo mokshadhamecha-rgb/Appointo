@@ -1,0 +1,20 @@
+
+{
+  "id": "/",
+  "name": "Appointo — One Place to Book",
+  "short_name": "Appointo",
+  "description": "Book appointments with trusted local businesses.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icons/appointo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -16,6 +18,8 @@ export default function App() {
       <Navbar />
       <main>
         <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/business/:id" element={<Business />} />

@@ -3,6 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "commonjs",
-  "scripts": { "server": "node server.js" },
-  "dependencies": { "cors": "^2.8.5", "express": "^4.21.2" }
+  "scripts": {
+    "server": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.9",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
 }
