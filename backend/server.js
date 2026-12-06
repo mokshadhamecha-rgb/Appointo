@@ -245,16 +245,18 @@ app.get('/api/businesses', async (req, res) => {
 });
 
 // GET SINGLE BUSINESS
+
 app.get('/api/businesses/:id', async (req, res) => {
   try {
     const result = await pool.query(`
-      b.id,
-      b.name,
-      b.category,
-      b.location,
-      b.description,
-      b.rating,
-      b.timezone,
+      SELECT
+        b.id,
+        b.name,
+        b.category,
+        b.location,
+        b.description,
+        b.rating,
+        b.timezone,
         COALESCE(
           json_agg(
             json_build_object(
@@ -274,17 +276,20 @@ app.get('/api/businesses/:id', async (req, res) => {
     `, [req.params.id]);
 
     if (!result.rows.length) {
-      return res.status(404).json({ error: 'Business not found' });
+      return res.status(404).json({
+        error: 'Business not found'
+      });
     }
 
     res.json(result.rows[0]);
 
   } catch (error) {
     console.error(error.message);
-    res.status(500).json({ error: 'Unable to fetch business' });
+    res.status(500).json({
+      error: 'Unable to fetch business'
+    });
   }
 });
-
 
 // CREATE BUSINESS
 
